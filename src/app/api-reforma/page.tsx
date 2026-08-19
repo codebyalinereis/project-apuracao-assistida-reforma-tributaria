@@ -38,7 +38,7 @@ const endpoints = [
 
 const methodColors: Record<string, string> = {
   GET: "bg-green-100 text-green-700",
-  POST: "bg-blue-100 text-blue-700",
+  POST: "bg-green-100 text-green-700",
   PUT: "bg-yellow-100 text-yellow-700",
   DELETE: "bg-red-100 text-red-700",
 };
@@ -61,7 +61,7 @@ export default function APIReformaPage() {
         {/* Status Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
-            <Zap className="w-8 h-8 text-blue-600" />
+            <Zap className="w-8 h-8 text-green-700" />
             <div><p className="text-sm text-slate-500">Requisições Hoje</p><p className="text-xl font-bold text-slate-800">{totalReqsHoje.toLocaleString("pt-BR")}</p></div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
@@ -103,7 +103,7 @@ export default function APIReformaPage() {
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200">
             <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-blue-600" /> Status dos Endpoints
+              <BarChart3 className="w-5 h-5 text-green-700" /> Status dos Endpoints
             </h3>
           </div>
           <table className="w-full text-sm">
@@ -166,12 +166,12 @@ export default function APIReformaPage() {
         </div>
 
         {/* Usage Info */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+        <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
           <div className="flex items-start gap-3">
-            <Code2 className="w-6 h-6 text-blue-600" />
+            <Code2 className="w-6 h-6 text-green-700" />
             <div>
-              <h3 className="font-semibold text-blue-800">Planos de Consumo</h3>
-              <p className="text-sm text-blue-600 mt-1">
+              <h3 className="font-semibold text-green-800">Planos de Consumo</h3>
+              <p className="text-sm text-green-700 mt-1">
                 A API é cobrada por faixa de consumo. Plano Básico: até 10.000 req/mês. Plano Pro: até 100.000 req/mês.
                 Plano Enterprise: consumo ilimitado. Contate o suporte para upgrade.
               </p>

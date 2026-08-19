@@ -63,9 +63,9 @@ export default function FornecedoresPage() {
         <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input type="text" placeholder="Buscar por razão social ou CNPJ..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" placeholder="Buscar por razão social ou CNPJ..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500" />
           </div>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500">
             <option value="all">Todos Status</option>
             <option value="ativo">Ativo</option>
             <option value="irregular">Irregular</option>
@@ -139,7 +139,7 @@ export default function FornecedoresPage() {
                   </div>
 
                   <div className="flex gap-2 mt-3">
-                    <button className="px-3 py-1.5 text-xs bg-blue-600 text-white rounded-lg hover:bg-blue-700">Ver Detalhes</button>
+                    <button className="px-3 py-1.5 text-xs bg-green-700 text-white rounded-lg hover:bg-green-800">Ver Detalhes</button>
                     {fornecedor.scoreFiscal < 60 && (
                       <button className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg hover:bg-slate-50">Notificar</button>
                     )}

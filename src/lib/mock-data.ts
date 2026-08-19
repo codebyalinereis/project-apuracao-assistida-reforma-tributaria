@@ -9,6 +9,8 @@ import type {
   SimulacaoPrecificacao,
   APIMetric,
   ChartDataPoint,
+  ApuracaoPeriod,
+  ApuracaoItem,
 } from "@/types";
 
 // ============================================
@@ -1195,4 +1197,138 @@ export const tendenciaCredito: ChartDataPoint[] = [
   { name: "Out/25", valor: 35200 },
   { name: "Nov/25", valor: 38700 },
   { name: "Dez/25", valor: 42000 },
+];
+
+// ============================================
+// Apuração Assistida — Períodos
+// ============================================
+
+export const apuracaoPeriodos: ApuracaoPeriod[] = [
+  {
+    periodo: "2025-07",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 42850,
+    totalCreditosIBS: 18500,
+    totalDebitosCBS: 14280,
+    totalCreditosCBS: 6170,
+    saldoIBS: 24350,
+    saldoCBS: 8110,
+    totalPagamentos: 32460,
+    statusApuracao: "paga",
+    dataRecebimento: "2025-08-02T10:15:00Z",
+    dataConciliacao: "2025-08-05T14:30:00Z",
+  },
+  {
+    periodo: "2025-08",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 51200,
+    totalCreditosIBS: 22300,
+    totalDebitosCBS: 17070,
+    totalCreditosCBS: 7430,
+    saldoIBS: 28900,
+    saldoCBS: 9640,
+    totalPagamentos: 38540,
+    statusApuracao: "paga",
+    dataRecebimento: "2025-09-01T09:22:00Z",
+    dataConciliacao: "2025-09-04T16:45:00Z",
+  },
+  {
+    periodo: "2025-09",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 47800,
+    totalCreditosIBS: 19800,
+    totalDebitosCBS: 15930,
+    totalCreditosCBS: 6600,
+    saldoIBS: 28000,
+    saldoCBS: 9330,
+    totalPagamentos: 37330,
+    statusApuracao: "conciliada",
+    dataRecebimento: "2025-10-03T11:00:00Z",
+    dataConciliacao: "2025-10-07T09:10:00Z",
+  },
+  {
+    periodo: "2025-10",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 55600,
+    totalCreditosIBS: 24100,
+    totalDebitosCBS: 18530,
+    totalCreditosCBS: 8030,
+    saldoIBS: 31500,
+    saldoCBS: 10500,
+    totalPagamentos: 0,
+    statusApuracao: "em_processamento",
+    dataRecebimento: "2025-11-04T08:45:00Z",
+    dataConciliacao: null,
+  },
+  {
+    periodo: "2025-11",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 62100,
+    totalCreditosIBS: 28500,
+    totalDebitosCBS: 20700,
+    totalCreditosCBS: 9500,
+    saldoIBS: 33600,
+    saldoCBS: 11200,
+    totalPagamentos: 0,
+    statusApuracao: "recebida",
+    dataRecebimento: "2025-12-05T14:20:00Z",
+    dataConciliacao: null,
+  },
+  {
+    periodo: "2025-12",
+    cnpj: "11222333000181",
+    totalDebitosIBS: 58300,
+    totalCreditosIBS: 25200,
+    totalDebitosCBS: 19430,
+    totalCreditosCBS: 8400,
+    saldoIBS: 33100,
+    saldoCBS: 11030,
+    totalPagamentos: 0,
+    statusApuracao: "erro",
+    dataRecebimento: "2026-01-06T10:00:00Z",
+    dataConciliacao: null,
+  },
+];
+
+// ============================================
+// Apuração Assistida — Detalhes
+// ============================================
+
+export const apuracaoDetalhes: ApuracaoItem[] = [
+  // --- 2025-07 ---
+  { id: "APU-001", periodo: "2025-07", tipo: "debito", documento: "NF-e 005001", cfop: "5102", ncm: "8471.30.12", descricaoNCM: "Notebooks empresariais", cnpjContraparte: "99887766000155", nomeContraparte: "Cliente Alpha Ltda", valorOperacao: 320000, aliquotaIBS: 4.5, valorIBS: 14400, aliquotaCBS: 1.5, valorCBS: 4800, dataReferencia: "2025-07-15" },
+  { id: "APU-002", periodo: "2025-07", tipo: "credito", documento: "NF-e 005010", cfop: "6102", ncm: "3920.51.00", descricaoNCM: "Chapas de polietileno", cnpjContraparte: "65432109000122", nomeContraparte: "Plástico RS SA", valorOperacao: 18700, aliquotaIBS: 4.5, valorIBS: 841.5, aliquotaCBS: 1.5, valorCBS: 280.5, dataReferencia: "2025-07-28" },
+  { id: "APU-003", periodo: "2025-07", tipo: "pagamento", documento: "GUIA-2025-07-001", cfop: "", ncm: "", descricaoNCM: "Guia IBS/CBS Julho/2025", cnpjContraparte: "11222333000181", nomeContraparte: "Nossa Empresa SA", valorOperacao: 32460, aliquotaIBS: 0, valorIBS: 24350, aliquotaCBS: 0, valorCBS: 8110, dataReferencia: "2025-08-20" },
+  // --- 2025-08 ---
+  { id: "APU-004", periodo: "2025-08", tipo: "debito", documento: "NF-e 006001", cfop: "5102", ncm: "8471.30.12", descricaoNCM: "Servidores de rede", cnpjContraparte: "11222333000181", nomeContraparte: "Nossa Empresa SA", valorOperacao: 380000, aliquotaIBS: 4.5, valorIBS: 17100, aliquotaCBS: 1.5, valorCBS: 5700, dataReferencia: "2025-08-12" },
+  { id: "APU-005", periodo: "2025-08", tipo: "credito", documento: "NF-e 006010", cfop: "6102", ncm: "8481.80.92", descricaoNCM: "Válvulas industriais", cnpjContraparte: "45678901000133", nomeContraparte: "Industrial Rio de Janeiro Ltda", valorOperacao: 28400, aliquotaIBS: 4.5, valorIBS: 1278, aliquotaCBS: 1.5, valorCBS: 426, dataReferencia: "2025-08-22" },
+  { id: "APU-006", periodo: "2025-08", tipo: "pagamento", documento: "GUIA-2025-08-001", cfop: "", ncm: "", descricaoNCM: "Guia IBS/CBS Agosto/2025", cnpjContraparte: "11222333000181", nomeContraparte: "Nossa Empresa SA", valorOperacao: 38540, aliquotaIBS: 0, valorIBS: 28900, aliquotaCBS: 0, valorCBS: 9640, dataReferencia: "2025-09-18" },
+  // --- 2025-09 ---
+  { id: "APU-007", periodo: "2025-09", tipo: "debito", documento: "NF-e 007001", cfop: "5102", ncm: "8517.62.90", descricaoNCM: "Roteadores Wi-Fi", cnpjContraparte: "32165498000177", nomeContraparte: "Rede Conectada ME", valorOperacao: 350000, aliquotaIBS: 4.5, valorIBS: 15750, aliquotaCBS: 1.5, valorCBS: 5250, dataReferencia: "2025-09-10" },
+  { id: "APU-008", periodo: "2025-09", tipo: "credito", documento: "NF-e 007010", cfop: "6102", ncm: "3923.30.00", descricaoNCM: "Embalagens plásticas", cnpjContraparte: "98765432000101", nomeContraparte: "Comercial Matriz Paulista SA", valorOperacao: 22600, aliquotaIBS: 4.5, valorIBS: 1017, aliquotaCBS: 1.5, valorCBS: 339, dataReferencia: "2025-09-25" },
+  { id: "APU-009", periodo: "2025-09", tipo: "pagamento", documento: "GUIA-2025-09-001", cfop: "", ncm: "", descricaoNCM: "Guia IBS/CBS Setembro/2025", cnpjContraparte: "11222333000181", nomeContraparte: "Nossa Empresa SA", valorOperacao: 37330, aliquotaIBS: 0, valorIBS: 28000, aliquotaCBS: 0, valorCBS: 9330, dataReferencia: "2025-10-22" },
+  // --- 2025-10 ---
+  { id: "APU-010", periodo: "2025-10", tipo: "debito", documento: "NF-e 008001", cfop: "5102", ncm: "8708.99.90", descricaoNCM: "Partes e acessórios de veículos", cnpjContraparte: "76543210000198", nomeContraparte: "Auto Peças Express Ltda", valorOperacao: 420000, aliquotaIBS: 4.5, valorIBS: 18900, aliquotaCBS: 1.5, valorCBS: 6300, dataReferencia: "2025-10-08" },
+  { id: "APU-011", periodo: "2025-10", tipo: "credito", documento: "NF-e 008010", cfop: "6102", ncm: "8471.30.12", descricaoNCM: "Monitores LED", cnpjContraparte: "12345678000195", nomeContraparte: "Tech Distribuidora Ltda", valorOperacao: 34200, aliquotaIBS: 4.5, valorIBS: 1539, aliquotaCBS: 1.5, valorCBS: 513, dataReferencia: "2025-10-18" },
+  { id: "APU-012", periodo: "2025-10", tipo: "pagamento", documento: "GUIA-2025-10-001", cfop: "", ncm: "", descricaoNCM: "Guia IBS/CBS Outubro/2025 (pendente)", cnpjContraparte: "11222333000181", nomeContraparte: "Nossa Empresa SA", valorOperacao: 42000, aliquotaIBS: 0, valorIBS: 31500, aliquotaCBS: 0, valorCBS: 10500, dataReferencia: "2025-11-15" },
+  // --- 2025-11 ---
+  { id: "APU-013", periodo: "2025-11", tipo: "debito", documento: "NF-e 009001", cfop: "5102", ncm: "8517.62.90", descricaoNCM: "Switches gerenciáveis", cnpjContraparte: "55667788000112", nomeContraparte: "Datacenter Nordeste EIRELI", valorOperacao: 510000, aliquotaIBS: 4.5, valorIBS: 22950, aliquotaCBS: 1.5, valorCBS: 7650, dataReferencia: "2025-11-05" },
+  { id: "APU-014", periodo: "2025-11", tipo: "credito", documento: "NF-e 009010", cfop: "6102", ncm: "3923.30.00", descricaoNCM: "Garrafões plásticos", cnpjContraparte: "98765432000101", nomeContraparte: "Comercial Matriz Paulista SA", valorOperacao: 38500, aliquotaIBS: 4.5, valorIBS: 1732.5, aliquotaCBS: 1.5, valorCBS: 577.5, dataReferencia: "2025-11-20" },
+  // --- 2025-12 ---
+  { id: "APU-015", periodo: "2025-12", tipo: "debito", documento: "NF-e 010001", cfop: "5102", ncm: "8471.30.12", descricaoNCM: "Tablets corporativos", cnpjContraparte: "32165498000177", nomeContraparte: "Rede Conectada ME", valorOperacao: 460000, aliquotaIBS: 4.5, valorIBS: 20700, aliquotaCBS: 1.5, valorCBS: 6900, dataReferencia: "2025-12-02" },
+  { id: "APU-016", periodo: "2025-12", tipo: "credito", documento: "NF-e 010010", cfop: "6102", ncm: "8481.80.92", descricaoNCM: "Compressores industriais", cnpjContraparte: "45678901000133", nomeContraparte: "Industrial Rio de Janeiro Ltda", valorOperacao: 41200, aliquotaIBS: 4.5, valorIBS: 1854, aliquotaCBS: 1.5, valorCBS: 618, dataReferencia: "2025-12-15" },
+];
+
+// ============================================
+// Webhook Events (timeline panel)
+// ============================================
+
+export const webhookEvents = [
+  { id: "WHK-A1B2C3D4", tipo: "apuracao_recebida", descricao: "Apuração Nov/2025 recebida da Receita Federal", data: "2025-12-05T14:20:00Z", status: "sucesso" },
+  { id: "WHK-E5F6G7H8", tipo: "processamento", descricao: "Processando apuração Out/2025 — aguardando conciliação", data: "2025-11-04T09:00:00Z", status: "pendente" },
+  { id: "WHK-I9J0K1L2", tipo: "conciliacao", descricao: "Apuração Set/2025 conciliada com sucesso", data: "2025-10-07T09:10:00Z", status: "sucesso" },
+  { id: "WHK-M3N4O5P6", tipo: "pagamento", descricao: "Guia de pagamento Jul/2025 gerada e compensada", data: "2025-08-20T11:30:00Z", status: "sucesso" },
+  { id: "WHK-Q7R8S9T0", tipo: "erro", descricao: "Erro ao processar apuração Dez/2025 — NCM inválido", data: "2026-01-06T10:05:00Z", status: "erro" },
+  { id: "WHK-U1V2W3X4", tipo: "apuracao_recebida", descricao: "Apuração Ago/2025 recebida da Receita Federal", data: "2025-09-01T09:22:00Z", status: "sucesso" },
+  { id: "WHK-Y5Z6A7B8", tipo: "conciliacao", descricao: "Apuração Ago/2025 conciliada com sucesso", data: "2025-09-04T16:45:00Z", status: "sucesso" },
 ];

@@ -55,7 +55,7 @@ export default function CreditosPage() {
         {/* Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
-            { label: "Total de Créditos", value: totals.total, color: "text-blue-600" },
+            { label: "Total de Créditos", value: totals.total, color: "text-green-700" },
             { label: "Disponíveis", value: totals.disponiveis, color: "text-green-600" },
             { label: "Bloqueados", value: totals.bloqueados, color: "text-yellow-600" },
             { label: "Em Risco", value: totals.risco, color: "text-red-600" },
@@ -76,19 +76,19 @@ export default function CreditosPage() {
               placeholder="Buscar por NF, emissor ou CNPJ..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             {statusOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
             ))}
           </select>
-          <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800 transition-colors">
             <Download className="w-4 h-4" />
             Exportar
           </button>
@@ -139,7 +139,7 @@ export default function CreditosPage() {
                       <td className="px-4 py-3 text-center text-slate-500">{formatDate(credito.dataEmissao)}</td>
                       <td className="px-4 py-3 text-center">
                         <div className="flex items-center justify-center gap-1">
-                          <button className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Ver detalhes">
+                          <button className="p-1.5 text-slate-400 hover:text-green-700 hover:bg-green-50 rounded transition-colors" title="Ver detalhes">
                             <Eye className="w-4 h-4" />
                           </button>
                           <button className="p-1.5 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded transition-colors" title="Acompanhar">

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portal da Reforma Tributária",
-  description: "Plataforma para proteger margem e maximizar créditos tributários no IBS/CBS",
+  title: "Apura — Portal da Reforma Tributária",
+  description: "Clareza em cada decisão. Plataforma para proteger margem e maximizar créditos tributários no IBS/CBS.",
 };
 
 export default function RootLayout({

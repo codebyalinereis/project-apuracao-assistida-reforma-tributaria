@@ -62,7 +62,7 @@ export default function CompliancePage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-blue-600" /> Alertas
+                <ShieldCheck className="w-5 h-5 text-green-700" /> Alertas
               </h2>
             </div>
 
@@ -85,7 +85,7 @@ export default function CompliancePage() {
             <div className="bg-white rounded-xl p-1 shadow-sm inline-flex gap-1">
               {severityTabs.map(tab => (
                 <button key={tab.value} onClick={() => setSeverityFilter(tab.value)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${severityFilter === tab.value ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${severityFilter === tab.value ? "bg-green-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
                   {tab.label}
                 </button>
               ))}
@@ -96,7 +96,7 @@ export default function CompliancePage() {
               {filteredAlertas.map(alerta => {
                 const Icon = severityIcons[alerta.severidade] || Bell;
                 return (
-                  <div key={alerta.id} className={`bg-white rounded-xl p-4 shadow-sm ${!alerta.lido ? "border-l-4 border-l-blue-500" : ""}`}>
+                  <div key={alerta.id} className={`bg-white rounded-xl p-4 shadow-sm ${!alerta.lido ? "border-l-4 border-l-green-500" : ""}`}>
                     <div className="flex items-start gap-3">
                       <Icon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${severityColors[alerta.severidade] || "text-slate-500"}`} />
                       <div className="flex-1 min-w-0">
@@ -109,7 +109,7 @@ export default function CompliancePage() {
                         <div className="flex items-center justify-between mt-2">
                           <p className="text-xs text-slate-400">{formatDate(alerta.data)}</p>
                           {!alerta.lido && (
-                            <button className="text-xs text-blue-600 hover:text-blue-700 font-medium">Marcar como lido</button>
+                            <button className="text-xs text-green-700 hover:text-green-800 font-medium">Marcar como lido</button>
                           )}
                         </div>
                         <div className="mt-2 p-2 bg-slate-50 rounded-lg">
@@ -180,7 +180,7 @@ export default function CompliancePage() {
                             {evento.status === "rascunho" && (
                               <button className="p-1 text-slate-400 hover:text-green-600" title="Transmitir"><Send className="w-3.5 h-3.5" /></button>
                             )}
-                            <button className="p-1 text-slate-400 hover:text-blue-600" title="Ver"><Eye className="w-3.5 h-3.5" /></button>
+                            <button className="p-1 text-slate-400 hover:text-green-700" title="Ver"><Eye className="w-3.5 h-3.5" /></button>
                             {evento.status === "rascunho" && (
                               <button className="p-1 text-slate-400 hover:text-yellow-600" title="Editar"><Edit className="w-3.5 h-3.5" /></button>
                             )}

@@ -17,15 +17,15 @@ export default function SimuladorPage() {
         </div>
 
         {/* Instructions */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+        <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <Upload className="w-6 h-6 text-blue-600" />
+            <div className="p-3 bg-green-100 rounded-lg">
+              <Upload className="w-6 h-6 text-green-700" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-blue-800">Como funciona a simulação?</h3>
-              <p className="text-sm text-blue-600 mt-1">Envie SPED, XML ou dados cadastrais para obter uma projeção detalhada do impacto da Reforma Tributária. A simulação compara a carga tributária atual (ICMS + PIS + COFINS + IPI) com o novo cenário (IBS + CBS + ISS + IPI).</p>
-              <button className="mt-3 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center gap-2">
+              <h3 className="font-semibold text-green-800">Como funciona a simulação?</h3>
+              <p className="text-sm text-green-700 mt-1">Envie SPED, XML ou dados cadastrais para obter uma projeção detalhada do impacto da Reforma Tributária. A simulação compara a carga tributária atual (ICMS + PIS + COFINS + IPI) com o novo cenário (IBS + CBS + ISS + IPI).</p>
+              <button className="mt-3 px-4 py-2 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800 flex items-center gap-2">
                 <Upload className="w-4 h-4" /> Importar Dados
               </button>
             </div>
@@ -33,12 +33,12 @@ export default function SimuladorPage() {
         </div>
 
         {/* Summary */}
-        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl p-6 text-white">
+        <div className="bg-gradient-to-br from-green-700 to-emerald-700 rounded-xl p-6 text-white">
           <h3 className="text-lg font-semibold">Impacto Total Estimado</h3>
           <p className={`text-3xl font-bold mt-2 ${totalImpacto >= 0 ? "text-green-300" : "text-red-300"}`}>
             {totalImpacto >= 0 ? "+" : ""}{formatCurrency(totalImpacto)} <span className="text-lg">/ano</span>
           </p>
-          <p className="text-blue-200 text-sm mt-1">{totalImpacto >= 0 ? "Economia potencial com a Reforma" : "Impacto negativo da Reforma"}</p>
+          <p className="text-green-200 text-sm mt-1">{totalImpacto >= 0 ? "Economia potencial com a Reforma" : "Impacto negativo da Reforma"}</p>
         </div>
 
         {/* Scenarios */}
@@ -100,7 +100,7 @@ export default function SimuladorPage() {
                   </div>
                 </div>
 
-                <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+                <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800">
                   <Play className="w-4 h-4" /> Simular Cenário
                 </button>
               </div>
@@ -120,7 +120,7 @@ export default function SimuladorPage() {
               <Tooltip formatter={(value) => formatCurrency(value as number)} />
               <Legend />
               <Bar dataKey="Atual" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="Reforma" fill="#2563eb" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="Reforma" fill="#006633" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

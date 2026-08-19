@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  ClipboardCheck,
   CreditCard,
   FileText,
   Building2,
@@ -13,20 +14,22 @@ import {
   Code2,
   ChevronLeft,
   ChevronRight,
-  TrendingUp,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "Visão Geral", icon: LayoutDashboard },
+  { href: "/apuracao", label: "Apuração Assistida", icon: ClipboardCheck },
   { href: "/creditos-ibs-cbs", label: "Créditos IBS/CBS", icon: CreditCard },
   { href: "/documentos-fiscais", label: "Documentos Fiscais", icon: FileText },
   { href: "/fornecedores", label: "Fornecedores", icon: Building2 },
   { href: "/oportunidades", label: "Oportunidades", icon: Target },
-  { href: "/simulador", label: "Simulador", icon: Calculator },
-  { href: "/compliance", label: "Compliance", icon: ShieldCheck },
-  { href: "/precificacao", label: "Precificação", icon: DollarSign },
+  // Módulos desabilitados temporariamente — descomentar quando for usar
+  // { href: "/simulador", label: "Simulador", icon: Calculator },
+  // { href: "/compliance", label: "Compliance", icon: ShieldCheck },
+  // { href: "/precificacao", label: "Precificação", icon: DollarSign },
   { href: "/api-reforma", label: "API Reforma", icon: Code2 },
 ];
 
@@ -37,21 +40,22 @@ export default function Sidebar() {
   return (
     <aside
       className={cn(
-        "h-screen sticky top-0 flex flex-col bg-slate-900 text-slate-300 transition-all duration-300",
+        "h-screen sticky top-0 flex flex-col text-slate-200 transition-all duration-300",
         isCollapsed ? "w-16" : "w-64"
       )}
+      style={{ background: "linear-gradient(180deg, #1e3a5f 0%, #162d4a 100%)" }}
       role="navigation"
       aria-label="Navegação principal"
     >
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-slate-700">
-        <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-lg flex-shrink-0">
-          <TrendingUp className="w-5 h-5 text-white" />
+      {/* Logo Apura */}
+      <div className="flex items-center gap-3 px-4 py-5 border-b border-white/10">
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0" style={{ background: "#00A79D" }}>
+          <Sparkles className="w-5 h-5 text-white" />
         </div>
         {!isCollapsed && (
           <div className="overflow-hidden">
-            <h1 className="text-sm font-bold text-white whitespace-nowrap">Reforma Tributária</h1>
-            <p className="text-xs text-slate-400 whitespace-nowrap">Portal de Gestão</p>
+            <h1 className="text-sm font-bold text-white whitespace-nowrap tracking-tight">Apura</h1>
+            <p className="text-xs whitespace-nowrap" style={{ color: "#c9a227" }}>Clareza em cada decisão</p>
           </div>
         )}
       </div>
@@ -68,9 +72,10 @@ export default function Sidebar() {
               className={cn(
                 "flex items-center gap-3 py-2 px-3 rounded-md mx-2 mb-1 transition-colors",
                 isActive
-                  ? "bg-blue-600 text-white"
-                  : "hover:bg-slate-700 text-slate-300"
+                  ? "text-white"
+                  : "hover:bg-white/10 text-slate-300"
               )}
+              style={isActive ? { background: "#2d6a4f" } : undefined}
             >
               <item.icon className="w-5 h-5 flex-shrink-0" />
               {!isCollapsed && (
@@ -81,11 +86,20 @@ export default function Sidebar() {
         })}
       </nav>
 
+      {/* Gov badge */}
+      {!isCollapsed && (
+        <div className="mx-2 mb-2">
+          <div className="rounded-md px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider" style={{ background: "#c9a227", color: "#1b4332" }}>
+            Apuração Assistida
+          </div>
+        </div>
+      )}
+
       {/* Collapse Toggle */}
-      <div className="border-t border-slate-700 p-2">
+      <div className="border-t border-white/10 p-2">
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="flex items-center justify-center w-full py-2 rounded-md hover:bg-slate-700 transition-colors"
+          className="flex items-center justify-center w-full py-2 rounded-md hover:bg-white/10 transition-colors"
           aria-label={isCollapsed ? "Expandir menu" : "Recolher menu"}
         >
           {isCollapsed ? (

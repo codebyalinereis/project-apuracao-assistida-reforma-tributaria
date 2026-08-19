@@ -12,7 +12,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <Sidebar />
       <div className="flex-1 flex flex-col min-h-screen">
         <Header />
-        <main className="flex-1 p-6 bg-slate-50">
+        <main className="flex-1 p-6" style={{ background: "#f5f7f5" }}>
           {children}
         </main>
       </div>

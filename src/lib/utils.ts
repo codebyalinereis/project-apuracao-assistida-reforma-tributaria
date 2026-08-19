@@ -83,6 +83,11 @@ export function getStatusColor(status: string): string {
     operacional: "bg-green-100 text-green-800",
     degradado: "bg-yellow-100 text-yellow-800",
     indisponivel: "bg-red-100 text-red-800",
+    recebida: "bg-blue-100 text-blue-800",
+    em_processamento: "bg-yellow-100 text-yellow-800",
+    transmitida: "bg-indigo-100 text-indigo-800",
+    conciliada: "bg-green-100 text-green-800",
+    paga: "bg-emerald-100 text-emerald-800",
     info: "bg-blue-100 text-blue-800",
     aviso: "bg-yellow-100 text-yellow-800",
     atencao: "bg-orange-100 text-orange-800",
@@ -119,10 +124,24 @@ export function getStatusLabel(status: string): string {
     operacional: "Operacional",
     degradado: "Degradado",
     indisponivel: "Indisponível",
+    recebida: "Recebida",
+    em_processamento: "Em Processamento",
+    transmitida: "Transmitida",
+    conciliada: "Conciliada",
+    paga: "Paga",
     info: "Informação",
     aviso: "Aviso",
     atencao: "Atenção",
     critico: "Crítico",
   };
   return labels[status] || status;
+}
+
+export function formatPeriod(periodo: string): string {
+  const [year, month] = periodo.split("-");
+  const months = [
+    "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+    "Jul", "Ago", "Set", "Out", "Nov", "Dez",
+  ];
+  return `${months[parseInt(month, 10) - 1]}/${year.slice(2)}`;
 }

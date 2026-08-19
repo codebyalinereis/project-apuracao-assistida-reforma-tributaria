@@ -1,25 +1,41 @@
 @import "tailwindcss";
 
+/* ============================================
+   Apura — Portal da Reforma Tributária
+   Paleta: Tons suaves inspirados nas cores
+   oficiais do Governo Brasileiro (muted/pastel)
+   ============================================ */
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --sidebar-bg: #0f172a;
-  --sidebar-text: #e2e8f0;
-  --sidebar-hover: #1e293b;
-  --sidebar-active: #3b82f6;
-  --primary: #2563eb;
-  --primary-light: #3b82f6;
-  --primary-dark: #1d4ed8;
-  --success: #16a34a;
-  --success-light: #22c55e;
-  --warning: #f59e0b;
-  --warning-light: #fbbf24;
-  --danger: #dc2626;
-  --danger-light: #ef4444;
-  --info: #2563eb;
+  /* Cores primárias — versões suaves das cores governo */
+  --primary: #2d6a4f;              /* Verde musgo suave */
+  --primary-light: #52b788;        /* Verde sage claro */
+  --primary-dark: #1b4332;         /* Verde floresta escuro */
+  --accent: #c9a227;               /* Dourado suave */
+  --accent-dark: #a68520;          /* Dourado escuro */
+  --info: #5b8db8;                 /* Azul aço suave */
+  --info-light: #7ba8c7;
+
+  /* Cores semânticas */
+  --success: #3d8b5e;
+  --success-light: #52b788;
+  --warning: #d4943a;
+  --warning-light: #e8b86d;
+  --danger: #c45c5c;
+  --danger-light: #d47878;
+
+  /* Sidebar — azul petróleo suave */
+  --sidebar-bg: #1e3a5f;
+  --sidebar-text: #c8d6e5;
+  --sidebar-hover: #2a4d73;
+  --sidebar-active: #2d6a4f;
+
+  /* Layout geral */
+  --background: #f5f7f5;          /* Fundo off-white com leve tom verde */
+  --foreground: #2d3748;
   --card-bg: #ffffff;
-  --card-border: #e2e8f0;
-  --muted: #64748b;
+  --card-border: #dce3dc;          /* Borda card suave */
+  --muted: #718096;
 }
 
 @theme inline {
@@ -32,13 +48,16 @@
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
   --color-success: var(--success);
   --color-success-light: var(--success-light);
   --color-warning: var(--warning);
   --color-warning-light: var(--warning-light);
   --color-danger: var(--danger);
   --color-danger-light: var(--danger-light);
-  --color-info: var(--info);
   --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
   --color-muted: var(--muted);
@@ -61,11 +80,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b8c9b8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #97b097;
 }
 
 /* Card hover effect */
@@ -73,7 +92,7 @@ body {
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 .card-hover:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(45, 106, 79, 0.08);
   transform: translateY(-1px);
 }
 
@@ -94,4 +113,23 @@ body {
 
 .fade-in {
   animation: fadeIn 0.3s ease-out;
+}
+
+/* Gov badge — amarelo oficial */
+.gov-badge {
+  background: linear-gradient(135deg, #c9a227 0%, #b89420 100%);
+  color: #1b4332;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Green gradient para backgrounds institucionais */
+.gov-gradient {
+  background: linear-gradient(135deg, #2d6a4f 0%, #52b788 50%, #5b8db8 100%);
+}
+
+/* Glow verde sutil para elementos ativos */
+.gov-glow {
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12);
 }

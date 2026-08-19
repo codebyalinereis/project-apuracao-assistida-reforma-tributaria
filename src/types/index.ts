@@ -222,3 +222,88 @@ export interface ChartDataPoint {
   valor: number;
   quantidade?: number;
 }
+
+// ============================================
+// Apuração Assistida
+// ============================================
+
+export type StatusApuracao =
+  | "recebida"
+  | "em_processamento"
+  | "transmitida"
+  | "conciliada"
+  | "paga"
+  | "erro";
+
+export type TipoApuracaoItem = "debito" | "credito" | "pagamento";
+
+export interface ApuracaoPeriod {
+  periodo: string;
+  cnpj: string;
+  totalDebitosIBS: number;
+  totalCreditosIBS: number;
+  totalDebitosCBS: number;
+  totalCreditosCBS: number;
+  saldoIBS: number;
+  saldoCBS: number;
+  totalPagamentos: number;
+  statusApuracao: StatusApuracao;
+  dataRecebimento: string | null;
+  dataConciliacao: string | null;
+}
+
+export interface ApuracaoItem {
+  id: string;
+  periodo: string;
+  tipo: TipoApuracaoItem;
+  documento: string;
+  cfop: string;
+  ncm: string;
+  descricaoNCM: string;
+  cnpjContraparte: string;
+  nomeContraparte: string;
+  valorOperacao: number;
+  aliquotaIBS: number;
+  valorIBS: number;
+  aliquotaCBS: number;
+  valorCBS: number;
+  dataReferencia: string;
+}
+
+export interface ApuracaoResumo {
+  periodos: ApuracaoPeriod[];
+  detalhes: ApuracaoItem[];
+  divergencias: Divergencia[];
+}
+
+export interface GuiaPagamento {
+  guia: string;
+  periodo: string;
+  valorIBS: number;
+  valorCBS: number;
+  valorTotal: number;
+  vencimento: string;
+  linhaDigitavel: string;
+}
+
+export interface ApuracaoSolicitacaoResponse {
+  ok: boolean;
+  tiquete?: string;
+  periodo?: string;
+  status?: string;
+  error?: string;
+}
+
+export interface ApuracaoAcaoResponse {
+  ok: boolean;
+  periodo?: string;
+  guia?: string;
+  valorIBS?: number;
+  valorCBS?: number;
+  valorTotal?: number;
+  vencimento?: string;
+  linhaDigitavel?: string;
+  status?: string;
+  error?: string;
+  timestamp?: string;
+}

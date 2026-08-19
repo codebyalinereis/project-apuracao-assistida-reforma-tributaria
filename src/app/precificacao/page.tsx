@@ -27,7 +27,7 @@ export default function PrecificacaoPage() {
         {/* Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
-            <Package className="w-8 h-8 text-blue-600" />
+            <Package className="w-8 h-8 text-green-700" />
             <div><p className="text-sm text-slate-500">Produtos Analisados</p><p className="text-xl font-bold text-slate-800">{simulacaoPrecificacao.length}</p></div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
@@ -56,7 +56,7 @@ export default function PrecificacaoPage() {
               <Tooltip formatter={(value) => `${(value as number).toFixed(2)}%`} />
               <Legend />
               <Bar dataKey="Encargos Atual" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="Encargos Reforma" fill="#2563eb" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="Encargos Reforma" fill="#006633" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -108,7 +108,7 @@ export default function PrecificacaoPage() {
         </div>
 
         {/* Recommendation */}
-        <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl p-6 border border-indigo-200">
+        <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
           <h3 className="font-semibold text-indigo-800 flex items-center gap-2"><DollarSign className="w-5 h-5" /> Recomendação de Precificação</h3>
           <p className="text-sm text-indigo-700 mt-2">
             Com a Reforma Tributária, a margem média passará de {formatPercentage(avgMargemAtual)} para {formatPercentage(avgMargemReforma)}.

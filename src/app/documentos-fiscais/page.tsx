@@ -50,7 +50,7 @@ export default function DocumentosFiscaisPage() {
         {/* Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
-            { label: "Total Documentos", value: summary.total, icon: FileText, color: "text-blue-600" },
+            { label: "Total Documentos", value: summary.total, icon: FileText, color: "text-green-700" },
             { label: "Validados", value: summary.validados, icon: CheckCircle, color: "text-green-600" },
             { label: "Divergentes", value: summary.divergentes, icon: XCircle, color: "text-red-600" },
             { label: "Pendentes", value: summary.pendentes, icon: Clock, color: "text-yellow-600" },
@@ -71,7 +71,7 @@ export default function DocumentosFiscaisPage() {
             <button
               key={tab.value}
               onClick={() => setActiveTab(tab.value)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === tab.value ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === tab.value ? "bg-green-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}
             >
               {tab.label}
             </button>
@@ -87,16 +87,16 @@ export default function DocumentosFiscaisPage() {
               placeholder="Buscar por chave, emissor ou CNPJ..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500">
             <option value="all">Todos Status</option>
             <option value="validado">Validado</option>
             <option value="divergente">Divergente</option>
             <option value="pendente">Pendente</option>
           </select>
-          <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+          <button className="flex items-center gap-2 px-4 py-2 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800">
             <Download className="w-4 h-4" /> Exportar
           </button>
         </div>
@@ -119,7 +119,7 @@ export default function DocumentosFiscaisPage() {
                   <p className="text-sm font-bold text-slate-800">{formatCurrency(doc.valorTotal)}</p>
                   <p className="text-xs text-slate-400">{formatDate(doc.dataEmissao)}</p>
                 </div>
-                <button className="p-1.5 text-slate-400 hover:text-blue-600">
+                <button className="p-1.5 text-slate-400 hover:text-green-700">
                   {expandedDoc === doc.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
@@ -154,7 +154,7 @@ export default function DocumentosFiscaisPage() {
                   )}
 
                   <div className="flex justify-end mt-3">
-                    <button className="flex items-center gap-2 px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50 rounded-lg">
+                    <button className="flex items-center gap-2 px-3 py-1.5 text-sm text-green-700 hover:bg-green-50 rounded-lg">
                       <Eye className="w-4 h-4" /> Ver Detalhes Completos
                     </button>
                   </div>

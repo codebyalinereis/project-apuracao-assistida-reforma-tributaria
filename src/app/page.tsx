@@ -12,22 +12,26 @@ import { TrendingUp, CreditCard, Clock, AlertTriangle } from "lucide-react";
 export default function DashboardPage() {
   return (
     <DashboardLayout>
-      <div className="space-y-6 fade-in">
-        {/* Title */}
+      <div className="flex flex-col gap-3 fade-in overflow-hidden" style={{ height: "calc(100vh - 64px - 48px)" }}>
+        {/* Title + Quick Actions */}
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">Visão Geral</h1>
-          <p className="text-sm text-slate-500">Monitoramento financeiro da Reforma Tributária</p>
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <h1 className="text-lg font-bold text-slate-800">Visão Geral</h1>
+              <p className="text-xs text-slate-500">Monitoramento financeiro da Reforma Tributária</p>
+            </div>
+          </div>
+          <QuickActions />
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-4 gap-3">
           <KPICard
-            title="Oportunidades Identificadas"
+            title="Oportunidades"
             value={kpiSummary.oportunidadesIdentificadas}
             icon={TrendingUp}
             color="blue"
             change={12.5}
-            changeLabel="vs. mês anterior"
           />
           <KPICard
             title="Créditos Disponíveis"
@@ -35,7 +39,6 @@ export default function DashboardPage() {
             icon={CreditCard}
             color="green"
             change={8.3}
-            changeLabel="vs. mês anterior"
           />
           <KPICard
             title="Aguardando Fornecedor"
@@ -43,7 +46,6 @@ export default function DashboardPage() {
             icon={Clock}
             color="yellow"
             change={-3.1}
-            changeLabel="vs. mês anterior"
           />
           <KPICard
             title="Divergências / Risco"
@@ -51,24 +53,20 @@ export default function DashboardPage() {
             icon={AlertTriangle}
             color="red"
             change={5.7}
-            changeLabel="vs. mês anterior"
           />
         </div>
 
         {/* Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-3 min-h-0 flex-1">
           <CreditTrendChart data={historicoMensal} />
           <CreditDistributionChart data={distribuicaoPorNCM} />
         </div>
 
-        {/* Alerts & Quick Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <RecentAlerts alertas={alertasCompliance.slice(0, 5)} />
-          <QuickActions />
+        {/* Bottom row: Alerts + Status */}
+        <div className="grid grid-cols-2 gap-3">
+          <RecentAlerts alertas={alertasCompliance.slice(0, 3)} />
+          <StatusSummary />
         </div>
-
-        {/* Status Summary */}
-        <StatusSummary />
       </div>
     </DashboardLayout>
   );
