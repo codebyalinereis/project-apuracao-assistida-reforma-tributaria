@@ -2,8 +2,15 @@
 import { useState, useMemo } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { oportunidades } from "@/lib/mock-data";
-import { formatCurrency, formatDate, getStatusColor, getStatusLabel } from "@/lib/utils";
-import { Search, Target, DollarSign, ArrowRight, Star, Filter } from "lucide-react";
+import { formatCurrency, formatDate } from "@/lib/utils";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components/ui/select";
+import { Search, Target, ArrowRight, Star } from "lucide-react";
 
 const prioridadeColors = {
   critica: "border-l-red-500",
@@ -41,79 +48,73 @@ export default function OportunidadesPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 fade-in">
+      <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">Oportunidades</h1>
-          <p className="text-sm text-slate-500">Créditos, recuperação e economia identificados</p>
+          <h1 className="text-2xl font-bold text-foreground">Oportunidades</h1>
+          <p className="text-sm text-muted-foreground">Créditos, recuperação e economia identificados</p>
         </div>
 
         {/* Summary */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 shadow-sm border border-green-200">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 stagger-children">
+          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 shadow-[var(--shadow-card)] border border-green-200">
             <p className="text-sm text-green-600">Total Estimado</p>
             <p className="text-2xl font-bold text-green-700">{formatCurrency(totalValue)}</p>
           </div>
-          <div className="bg-white rounded-xl p-4 shadow-sm"><p className="text-sm text-slate-500">Abertas</p><p className="text-xl font-bold text-green-700">{filtered.filter(o => o.status === "aberta").length}</p></div>
-          <div className="bg-white rounded-xl p-4 shadow-sm"><p className="text-sm text-slate-500">Em Andamento</p><p className="text-xl font-bold text-yellow-600">{filtered.filter(o => o.status === "em_andamento").length}</p></div>
-          <div className="bg-white rounded-xl p-4 shadow-sm"><p className="text-sm text-slate-500">Concluídas</p><p className="text-xl font-bold text-green-600">{filtered.filter(o => o.status === "concluida").length}</p></div>
+          <div className="bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-card-border"><p className="text-sm text-muted-foreground">Abertas</p><p className="text-xl font-bold text-green-700">{filtered.filter(o => o.status === "aberta").length}</p></div>
+          <div className="bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-card-border"><p className="text-sm text-muted-foreground">Em Andamento</p><p className="text-xl font-bold text-yellow-600">{filtered.filter(o => o.status === "em_andamento").length}</p></div>
+          <div className="bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-card-border"><p className="text-sm text-muted-foreground">Concluídas</p><p className="text-xl font-bold text-green-600">{filtered.filter(o => o.status === "concluida").length}</p></div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl p-4 shadow-sm flex flex-wrap items-center gap-4">
+        <div className="bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-card-border flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input type="text" placeholder="Buscar oportunidades..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input type="text" placeholder="Buscar oportunidades..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
           </div>
-          <select value={tipoFilter} onChange={(e) => setTipoFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-green-500">
-            <option value="all">Todos Tipos</option>
-            {Object.entries(tipoLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-          <select value={prioridadeFilter} onChange={(e) => setPrioridadeFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200">
-            <option value="all">Todas Prioridades</option>
-            <option value="critica">Crítica</option>
-            <option value="alta">Alta</option>
-            <option value="media">Média</option>
-            <option value="baixa">Baixa</option>
-          </select>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-4 py-2 bg-slate-50 rounded-lg text-sm border border-slate-200">
-            <option value="all">Todos Status</option>
-            <option value="aberta">Aberta</option>
-            <option value="em_andamento">Em Andamento</option>
-            <option value="concluida">Concluída</option>
-          </select>
+          <Select value={tipoFilter} onValueChange={(v) => v && setTipoFilter(v)}>
+            <SelectTrigger className="w-[180px]"><SelectValue placeholder="Todos Tipos" /></SelectTrigger>
+            <SelectContent>{Object.entries(tipoLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
+          </Select>
+          <Select value={prioridadeFilter} onValueChange={(v) => v && setPrioridadeFilter(v)}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="Todas Prioridades" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="critica">Crítica</SelectItem><SelectItem value="alta">Alta</SelectItem><SelectItem value="media">Média</SelectItem><SelectItem value="baixa">Baixa</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={statusFilter} onValueChange={(v) => v && setStatusFilter(v)}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="Todos Status" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="aberta">Aberta</SelectItem><SelectItem value="em_andamento">Em Andamento</SelectItem><SelectItem value="concluida">Concluída</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Opportunity Cards */}
         <div className="space-y-4">
           {filtered.map((oportunidade) => (
-            <div key={oportunidade.id} className={`bg-white rounded-xl shadow-sm border-l-4 ${prioridadeColors[oportunidade.prioridade as keyof typeof prioridadeColors]} p-5 card-hover`}>
+            <div key={oportunidade.id} className={`bg-card rounded-xl shadow-[var(--shadow-card)] border-l-4 ${prioridadeColors[oportunidade.prioridade as keyof typeof prioridadeColors]} p-5 card-hover`}>
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded-full text-xs font-medium">
-                      {tipoLabels[oportunidade.tipo] || oportunidade.tipo}
-                    </span>
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getStatusColor(oportunidade.status)}`}>
-                      {getStatusLabel(oportunidade.status)}
-                    </span>
+                    <Badge variant="secondary" className="bg-green-50 text-green-700">{tipoLabels[oportunidade.tipo] || oportunidade.tipo}</Badge>
+                    <StatusBadge status={oportunidade.status} />
                     {(oportunidade.prioridade === "critica" || oportunidade.prioridade === "alta") && (
                       <Star className={`w-4 h-4 ${oportunidade.prioridade === "critica" ? "text-red-500 fill-red-500" : "text-orange-500 fill-orange-500"}`} />
                     )}
                   </div>
-                  <h3 className="text-lg font-bold text-slate-800">{oportunidade.titulo}</h3>
-                  <p className="text-sm text-slate-500 mt-1">{oportunidade.descricao}</p>
-                  <div className="flex items-center gap-4 mt-2 text-xs text-slate-400">
-                    <span>{oportunidade.razaoSocial}</span>
-                    <span>•</span>
+                  <h3 className="text-lg font-bold text-foreground">{oportunidade.titulo}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{oportunidade.descricao}</p>
+                  <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                    <span>{oportunidade.razaoSocial}</span><span>•</span>
                     <span>Identificada em {formatDate(oportunidade.dataIdentificacao)}</span>
-                    {oportunidade.dataLimite && <span>• Prazo: {formatDate(oportunidade.dataLimite)}</span>}
+                    {oportunidade.dataLimite && <><span>•</span><span>Prazo: {formatDate(oportunidade.dataLimite)}</span></>}
                   </div>
                 </div>
                 <div className="text-right ml-4">
                   <p className="text-2xl font-bold text-green-600">{formatCurrency(oportunidade.valorEstimado)}</p>
-                  <button className="flex items-center gap-1 mt-2 text-sm text-green-700 hover:text-green-800 font-medium">
-                    Ver Detalhes <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <Button variant="ghost" className="mt-2 text-green-700 hover:text-green-800">
+                    Ver Detalhes <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
                 </div>
               </div>
             </div>
@@ -121,9 +122,9 @@ export default function OportunidadesPage() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-sm">
-            <Target className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-            <p className="text-lg text-slate-400">Nenhuma oportunidade encontrada</p>
+          <div className="text-center py-12 bg-card rounded-xl shadow-[var(--shadow-card)] border border-card-border">
+            <Target className="w-12 h-12 text-muted-foreground mx-auto mb-2" />
+            <p className="text-lg text-muted-foreground">Nenhuma oportunidade encontrada</p>
           </div>
         )}
       </div>

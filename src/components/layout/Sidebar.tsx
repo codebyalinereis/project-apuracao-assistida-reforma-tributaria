@@ -40,22 +40,21 @@ export default function Sidebar() {
   return (
     <aside
       className={cn(
-        "h-screen sticky top-0 flex flex-col text-slate-200 transition-all duration-300",
+        "h-screen sticky top-0 flex flex-col text-slate-200 transition-all duration-300 sidebar-gradient",
         isCollapsed ? "w-16" : "w-64"
       )}
-      style={{ background: "linear-gradient(180deg, #1e3a5f 0%, #162d4a 100%)" }}
       role="navigation"
       aria-label="Navegação principal"
     >
       {/* Logo Apura */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-white/10">
-        <div className="flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0" style={{ background: "#00A79D" }}>
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0 bg-logo-teal">
           <Sparkles className="w-5 h-5 text-white" />
         </div>
         {!isCollapsed && (
           <div className="overflow-hidden">
             <h1 className="text-sm font-bold text-white whitespace-nowrap tracking-tight">Apura</h1>
-            <p className="text-xs whitespace-nowrap" style={{ color: "#c9a227" }}>Clareza em cada decisão</p>
+            <p className="text-xs whitespace-nowrap text-accent">Clareza em cada decisão</p>
           </div>
         )}
       </div>
@@ -70,12 +69,11 @@ export default function Sidebar() {
               href={item.href}
               title={isCollapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-3 py-2 px-3 rounded-md mx-2 mb-1 transition-colors",
+                "flex items-center gap-3 py-2 px-3 rounded-md mx-2 mb-1 transition-all duration-150",
                 isActive
-                  ? "text-white"
+                  ? "text-white bg-primary"
                   : "hover:bg-white/10 text-slate-300"
               )}
-              style={isActive ? { background: "#2d6a4f" } : undefined}
             >
               <item.icon className="w-5 h-5 flex-shrink-0" />
               {!isCollapsed && (
@@ -89,7 +87,7 @@ export default function Sidebar() {
       {/* Gov badge */}
       {!isCollapsed && (
         <div className="mx-2 mb-2">
-          <div className="rounded-md px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider" style={{ background: "#c9a227", color: "#1b4332" }}>
+          <div className="rounded-md px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider bg-accent text-primary-dark">
             Apuração Assistida
           </div>
         </div>

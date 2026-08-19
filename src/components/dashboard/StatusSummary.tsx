@@ -17,7 +17,7 @@ export default function StatusSummary() {
         {statuses.map((status, index) => {
           const IconComp = status.icon;
           return (
-            <div key={status.label} className="flex items-center gap-2 p-2 rounded-md" style={{ background: "#f5f7f5" }}>
+            <div key={status.label} className="flex items-center gap-2 p-2 rounded-md bg-background">
               <IconComp className={`w-4 h-4 flex-shrink-0 ${status.color}`} />
               <div className="min-w-0">
                 <p className="text-sm font-bold text-slate-800">{formatNumber(status.value)}</p>

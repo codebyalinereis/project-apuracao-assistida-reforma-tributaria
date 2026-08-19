@@ -12,58 +12,36 @@ import { TrendingUp, CreditCard, Clock, AlertTriangle } from "lucide-react";
 export default function DashboardPage() {
   return (
     <DashboardLayout>
-      <div className="flex flex-col gap-3 fade-in overflow-hidden" style={{ height: "calc(100vh - 64px - 48px)" }}>
+      <div className="space-y-6">
         {/* Title + Quick Actions */}
         <div>
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-lg font-bold text-slate-800">Visão Geral</h1>
-              <p className="text-xs text-slate-500">Monitoramento financeiro da Reforma Tributária</p>
+              <h1 className="text-2xl font-bold text-foreground">Visão Geral</h1>
+              <p className="text-sm text-muted-foreground">Monitoramento financeiro da Reforma Tributária</p>
             </div>
           </div>
-          <QuickActions />
+          <div className="mt-4">
+            <QuickActions />
+          </div>
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-4 gap-3">
-          <KPICard
-            title="Oportunidades"
-            value={kpiSummary.oportunidadesIdentificadas}
-            icon={TrendingUp}
-            color="blue"
-            change={12.5}
-          />
-          <KPICard
-            title="Créditos Disponíveis"
-            value={kpiSummary.creditosDisponiveis}
-            icon={CreditCard}
-            color="green"
-            change={8.3}
-          />
-          <KPICard
-            title="Aguardando Fornecedor"
-            value={kpiSummary.aguardandoFornecedor}
-            icon={Clock}
-            color="yellow"
-            change={-3.1}
-          />
-          <KPICard
-            title="Divergências / Risco"
-            value={kpiSummary.divergenciasRisco}
-            icon={AlertTriangle}
-            color="red"
-            change={5.7}
-          />
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 stagger-children">
+          <KPICard title="Oportunidades" value={kpiSummary.oportunidadesIdentificadas} icon={TrendingUp} color="blue" change={12.5} />
+          <KPICard title="Créditos Disponíveis" value={kpiSummary.creditosDisponiveis} icon={CreditCard} color="green" change={8.3} />
+          <KPICard title="Aguardando Fornecedor" value={kpiSummary.aguardandoFornecedor} icon={Clock} color="yellow" change={-3.1} />
+          <KPICard title="Divergências / Risco" value={kpiSummary.divergenciasRisco} icon={AlertTriangle} color="red" change={5.7} />
         </div>
 
         {/* Charts */}
-        <div className="grid grid-cols-2 gap-3 min-h-0 flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <CreditTrendChart data={historicoMensal} />
           <CreditDistributionChart data={distribuicaoPorNCM} />
         </div>
 
         {/* Bottom row: Alerts + Status */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <RecentAlerts alertas={alertasCompliance.slice(0, 3)} />
           <StatusSummary />
         </div>

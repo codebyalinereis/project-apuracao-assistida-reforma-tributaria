@@ -2,19 +2,18 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 import type { ChartDataPoint } from "@/types";
 import { formatCurrency } from "@/lib/utils";
+import { CHART_PALETTE } from "@/lib/chart-theme";
 
 interface CreditDistributionChartProps {
   data: ChartDataPoint[];
 }
 
-const PIE_COLORS = ["#2d6a4f", "#c9a227", "#5b8db8", "#c45c5c", "#52b788", "#1e3a5f"];
-
 export default function CreditDistributionChart({ data }: CreditDistributionChartProps) {
   return (
-    <div className="bg-white rounded-lg p-4 shadow-sm flex flex-col min-h-0">
+    <div className="bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-card-border flex flex-col min-h-[300px]">
       <div className="flex items-baseline justify-between mb-2">
-        <h3 className="text-sm font-semibold text-slate-800">Distribuição por NCM</h3>
-        <span className="text-[11px] text-slate-500">Top categorias</span>
+        <h3 className="text-sm font-semibold text-foreground">Distribuição por NCM</h3>
+        <span className="text-[11px] text-muted-foreground">Top categorias</span>
       </div>
       <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
@@ -30,7 +29,7 @@ export default function CreditDistributionChart({ data }: CreditDistributionChar
               labelLine={false}
             >
               {data.map((_entry, index) => (
-                <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                <Cell key={`cell-${index}`} fill={CHART_PALETTE[index % CHART_PALETTE.length]} />
               ))}
             </Pie>
             <Tooltip formatter={(value) => formatCurrency(value as number)} />

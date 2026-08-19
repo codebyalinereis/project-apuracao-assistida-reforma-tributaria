@@ -19,7 +19,7 @@ export default function RecentAlerts({ alertas }: RecentAlertsProps) {
     <div className="bg-white rounded-lg p-4 shadow-sm flex flex-col">
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-sm font-semibold text-slate-800">Alertas Recentes</h3>
-        <a href="/compliance" className="text-[11px] font-medium" style={{ color: "#2d6a4f" }}>Ver todos</a>
+        <a href="/compliance" className="text-[11px] font-medium text-primary">Ver todos</a>
       </div>
       <div className="space-y-0 divide-y divide-slate-100 flex-1">
         {alertas.map((alerta) => {
