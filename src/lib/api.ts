@@ -1,7 +1,7 @@
 /**
  * API client — typed fetch functions for the Apuração Assistida backend.
  *
- * In development, Next.js rewrites /api/v1/* to http://localhost:8000/api/v1/*
+ * In development, Next.js rewrites /api/v1/* to http://localhost:8001/api/v1/*
  * so no CORS issues. In production, set NEXT_PUBLIC_API_URL to the real backend.
  */
 
@@ -21,6 +21,7 @@ import type {
   GuiaPagamento,
   ApuracaoSolicitacaoResponse,
   ApuracaoAcaoResponse,
+  ImportacaoResumo,
 } from "@/types";
 
 const API_BASE = "/api/v1";
@@ -114,6 +115,24 @@ export async function validarDocumento(chave: string) {
     method: "POST",
     body: JSON.stringify({ chave }),
   });
+}
+
+/** Upload de XMLs de NF-e (.xml individuais ou .zip com vários). */
+export async function importarXmls(files: File[]) {
+  const form = new FormData();
+  for (const file of files) {
+    form.append("files", file);
+  }
+  // FormData define o Content-Type multipart automaticamente — não setar header.
+  const res = await fetch(`${API_BASE}/documentos/importar`, {
+    method: "POST",
+    body: form,
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(detail || `API error ${res.status}: ${res.statusText}`);
+  }
+  return (await res.json()) as ImportacaoResumo;
 }
 
 // ── Oportunidades ───────────────────────────────────────────────────────────────

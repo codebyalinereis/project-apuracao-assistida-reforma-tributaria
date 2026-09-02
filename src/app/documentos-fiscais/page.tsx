@@ -1,7 +1,10 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { documentosFiscais } from "@/lib/mock-data";
+import { fetchDocumentos } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { Search, Download, Eye, FileText, CheckCircle, Clock, XCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -23,9 +26,25 @@ export default function DocumentosFiscaisPage() {
   const [tipoFilter, setTipoFilter] = useState("all");
   const [activeTab, setActiveTab] = useState("all");
   const [expandedDoc, setExpandedDoc] = useState<string | null>(null);
+  const [documentos, setDocumentos] = useState(documentosFiscais);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    fetchDocumentos()
+      .then((data) => { setDocumentos(data.items); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
 
   const filtered = useMemo(() => {
-    return documentosFiscais.filter((d) => {
+    return documentos.filter((d) => {
       const matchSearch = search === "" ||
         d.chave.includes(search) ||
         d.nomeEmissor.toLowerCase().includes(search.toLowerCase()) ||
@@ -35,7 +54,7 @@ export default function DocumentosFiscaisPage() {
       const matchTab = activeTab === "all" || d.tipoOperacao === activeTab;
       return matchSearch && matchStatus && matchTipo && matchTab;
     });
-  }, [search, statusFilter, tipoFilter, activeTab]);
+  }, [documentos, search, statusFilter, tipoFilter, activeTab]);
 
   const summary = useMemo(() => ({
     total: filtered.length,
@@ -148,7 +167,15 @@ export default function DocumentosFiscaisPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Documentos Fiscais</h1>
-          <p className="text-sm text-muted-foreground">Auditoria e validação de NF-e, NFC-e e CT-e</p>
+          <p className="text-sm text-muted-foreground">NF-e importadas por upload de XML</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Summary */}

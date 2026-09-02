@@ -237,6 +237,8 @@ export type StatusApuracao =
 
 export type TipoApuracaoItem = "debito" | "credito" | "pagamento";
 
+export type OrigemApuracao = "gov" | "local" | "importada" | "mock";
+
 export interface ApuracaoPeriod {
   periodo: string;
   cnpj: string;
@@ -268,12 +270,34 @@ export interface ApuracaoItem {
   aliquotaCBS: number;
   valorCBS: number;
   dataReferencia: string;
+  nota?: string | null;
+  fatorReducao?: number | null;
+  origemValor?: string | null;
+}
+
+export interface DivergenciaApuracao {
+  periodo: string;
+  documento: string;
+  tipo: string;
+  descricao: string;
+  impacto: number;
 }
 
 export interface ApuracaoResumo {
   periodos: ApuracaoPeriod[];
   detalhes: ApuracaoItem[];
-  divergencias: Divergencia[];
+  divergencias: DivergenciaApuracao[];
+  origem: OrigemApuracao;
+  aviso?: string | null;
+}
+
+export interface ImportacaoResumo {
+  arquivosRecebidos: number;
+  documentosImportados: number;
+  documentosDuplicados: number;
+  itensImportados: number;
+  erros: string[];
+  competencias: string[];
 }
 
 export interface GuiaPagamento {

@@ -1,7 +1,10 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { creditosIBS } from "@/lib/mock-data";
+import { fetchCreditos } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
@@ -35,9 +38,25 @@ const statusIcons: Record<string, LucideIcon> = {
 export default function CreditosPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [creditos, setCreditos] = useState(creditosIBS);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    fetchCreditos({})
+      .then((data) => { setCreditos(data.creditos); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
 
   const filtered = useMemo(() => {
-    return creditosIBS.filter((c) => {
+    return creditos.filter((c) => {
       const matchSearch = search === "" ||
         c.documento.toLowerCase().includes(search.toLowerCase()) ||
         c.nomeEmissor.toLowerCase().includes(search.toLowerCase()) ||
@@ -45,7 +64,7 @@ export default function CreditosPage() {
       const matchStatus = statusFilter === "all" || c.status === statusFilter;
       return matchSearch && matchStatus;
     });
-  }, [search, statusFilter]);
+  }, [creditos, search, statusFilter]);
 
   const totals = useMemo(() => ({
     total: filtered.reduce((sum, c) => sum + c.valorTotalCredito, 0),
@@ -59,7 +78,15 @@ export default function CreditosPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Central de Créditos IBS/CBS</h1>
-          <p className="text-sm text-muted-foreground">Gestão de créditos disponíveis, bloqueados e em risco</p>
+          <p className="text-sm text-muted-foreground">Créditos das notas de entrada importadas, calculados pelo motor local</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Summary */}

@@ -1,16 +1,38 @@
 "use client";
+import { useState, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { simulacaoPrecificacao } from "@/lib/mock-data";
+import { fetchPrecificacao } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
+import { Button } from "@/components/ui/button";
 import { formatCurrency, formatPercentage } from "@/lib/utils";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { DollarSign, TrendingUp, TrendingDown, Package, Percent } from "lucide-react";
 
 export default function PrecificacaoPage() {
-  const avgMargemAtual = simulacaoPrecificacao.reduce((s, p) => s + p.margemAtual, 0) / simulacaoPrecificacao.length;
-  const avgMargemReforma = simulacaoPrecificacao.reduce((s, p) => s + p.margemReforma, 0) / simulacaoPrecificacao.length;
-  const avgImpacto = simulacaoPrecificacao.reduce((s, p) => s + p.impactoNoPreco, 0) / simulacaoPrecificacao.length;
+  const [produtos, setProdutos] = useState(simulacaoPrecificacao);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
 
-  const chartData = simulacaoPrecificacao.map(p => ({
+  const carregar = () => {
+    setCarregando(true);
+    fetchPrecificacao()
+      .then((data) => { setProdutos(data.produtos); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
+
+  const avgMargemAtual = produtos.reduce((s, p) => s + p.margemAtual, 0) / (produtos.length || 1);
+  const avgMargemReforma = produtos.reduce((s, p) => s + p.margemReforma, 0) / (produtos.length || 1);
+  const avgImpacto = produtos.reduce((s, p) => s + p.impactoNoPreco, 0) / (produtos.length || 1);
+
+  const chartData = produtos.map(p => ({
     name: p.produto.length > 15 ? p.produto.slice(0, 15) + "..." : p.produto,
     "Encargos Atual": p.encargosTributosAtual,
     "Encargos Reforma": p.encargosTributosReforma,
@@ -21,14 +43,22 @@ export default function PrecificacaoPage() {
       <div className="space-y-6 fade-in">
         <div>
           <h1 className="text-2xl font-bold text-slate-800">Precificação Tributária</h1>
-          <p className="text-sm text-slate-500">Impacto da tributação no preço de venda e na margem</p>
+          <p className="text-sm text-slate-500">Encargo atual (PIS/COFINS) vs. reforma (IBS/CBS) por NCM importado</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
             <Package className="w-8 h-8 text-green-700" />
-            <div><p className="text-sm text-slate-500">Produtos Analisados</p><p className="text-xl font-bold text-slate-800">{simulacaoPrecificacao.length}</p></div>
+            <div><p className="text-sm text-slate-500">Produtos Analisados</p><p className="text-xl font-bold text-slate-800">{produtos.length}</p></div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
             <Percent className="w-8 h-8 text-green-600" />
@@ -80,7 +110,7 @@ export default function PrecificacaoPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {simulacaoPrecificacao.map((item, i) => {
+                {produtos.map((item, i) => {
                   const margemOk = item.margemReforma >= item.margemAtual;
                   return (
                     <tr key={i} className="hover:bg-slate-50">

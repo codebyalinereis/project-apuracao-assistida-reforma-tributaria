@@ -1,19 +1,49 @@
 "use client";
+import { useState, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { simulacaoCenarios } from "@/lib/mock-data";
+import { fetchSimulacaoReforma } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
+import { Button } from "@/components/ui/button";
 import { formatCurrency, formatPercentage } from "@/lib/utils";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { Calculator, TrendingUp, TrendingDown, Minus, Play, Upload } from "lucide-react";
 
 export default function SimuladorPage() {
-  const totalImpacto = simulacaoCenarios.reduce((sum, c) => sum + c.impactoAnual, 0);
+  const [cenarios, setCenarios] = useState(simulacaoCenarios);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    fetchSimulacaoReforma()
+      .then((data) => { setCenarios(data.cenarios); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
+
+  const totalImpacto = cenarios.reduce((sum, c) => sum + c.impactoAnual, 0);
 
   return (
     <DashboardLayout>
       <div className="space-y-6 fade-in">
         <div>
           <h1 className="text-2xl font-bold text-slate-800">Simulador da Reforma Tributária</h1>
-          <p className="text-sm text-slate-500">Comparativo do cenário atual x IBS/CBS</p>
+          <p className="text-sm text-slate-500">Comparativo por competência: tributos declarados nas notas x IBS/CBS apurados</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Instructions */}
@@ -43,7 +73,7 @@ export default function SimuladorPage() {
 
         {/* Scenarios */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {simulacaoCenarios.map((cenario) => (
+          {cenarios.map((cenario) => (
             <div key={cenario.id} className="bg-white rounded-xl shadow-sm overflow-hidden">
               <div className="bg-slate-50 px-5 py-4 border-b border-slate-200">
                 <h3 className="font-bold text-slate-800">{cenario.nome}</h3>
@@ -113,7 +143,7 @@ export default function SimuladorPage() {
           <h3 className="text-lg font-semibold text-slate-800">Comparativo por Cenário</h3>
           <p className="text-sm text-slate-500 mb-4">Carga tributária atual vs. Reforma</p>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={simulacaoCenarios.map(c => ({ name: c.nome, Atual: c.tributacaoAtual.total, Reforma: c.tributacaoReforma.total }))}>
+            <BarChart data={cenarios.map(c => ({ name: c.nome, Atual: c.tributacaoAtual.total, Reforma: c.tributacaoReforma.total }))}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis dataKey="name" tick={{ fontSize: 12 }} />
               <YAxis tickFormatter={(v) => `R$${(v/1000).toFixed(0)}k`} tick={{ fontSize: 12 }} />

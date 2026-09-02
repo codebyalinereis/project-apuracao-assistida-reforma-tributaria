@@ -1,7 +1,10 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { fornecedores } from "@/lib/mock-data";
+import { fetchFornecedores } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
 import { formatCurrency, getScoreColor, getScoreLabel } from "@/lib/utils";
 import { Search, AlertTriangle, ShieldAlert, Bell } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -39,14 +42,30 @@ function ScoreRing({ score, size = 80 }: { score: number; size?: number }) {
 export default function FornecedoresPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [lista, setLista] = useState(fornecedores);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    fetchFornecedores()
+      .then((data) => { setLista(data.items); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
 
   const filtered = useMemo(() => {
-    return fornecedores.filter((f) => {
+    return lista.filter((f) => {
       const matchSearch = search === "" || f.razaoSocial.toLowerCase().includes(search.toLowerCase()) || f.cnpj.includes(search);
       const matchStatus = statusFilter === "all" || f.statusFornecedor === statusFilter;
       return matchSearch && matchStatus;
     });
-  }, [search, statusFilter]);
+  }, [lista, search, statusFilter]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => a.scoreFiscal - b.scoreFiscal);
@@ -60,7 +79,15 @@ export default function FornecedoresPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Fornecedores</h1>
-          <p className="text-sm text-muted-foreground">Score fiscal e impacto nos créditos tributários</p>
+          <p className="text-sm text-muted-foreground">Emissores das notas importadas e crédito potencial por fornecedor</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Filters */}

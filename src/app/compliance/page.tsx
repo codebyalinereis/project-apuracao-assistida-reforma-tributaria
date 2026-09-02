@@ -1,7 +1,10 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { alertasCompliance, eventosFiscais } from "@/lib/mock-data";
+import { fetchAlertas, fetchEventos, marcarAlertaComoLido } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
 import { formatCurrency, formatDate, getStatusColor, getStatusLabel } from "@/lib/utils";
 import { ShieldCheck, Bell, AlertTriangle, Info, AlertCircle, CheckCircle, Clock, Send, Eye, Edit, Plus } from "lucide-react";
 
@@ -29,32 +32,61 @@ const severityColors: Record<string, string> = {
 
 export default function CompliancePage() {
   const [severityFilter, setSeverityFilter] = useState("all");
+  const [alertas, setAlertas] = useState(alertasCompliance);
+  const [eventos, setEventos] = useState(eventosFiscais);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    Promise.all([fetchAlertas(), fetchEventos()])
+      .then(([a, e]) => { setAlertas(a); setEventos(e); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
+
+  const marcarLido = (id: string) => {
+    marcarAlertaComoLido(id).then(carregar).catch(() => toast.error("Não foi possível marcar como lido"));
+  };
 
   const filteredAlertas = useMemo(() => {
-    return alertasCompliance.filter(a => severityFilter === "all" || a.severidade === severityFilter);
-  }, [severityFilter]);
+    return alertas.filter(a => severityFilter === "all" || a.severidade === severityFilter);
+  }, [alertas, severityFilter]);
 
   const alertasCount = useMemo(() => ({
-    total: alertasCompliance.length,
-    critico: alertasCompliance.filter(a => a.severidade === "critico").length,
-    atencao: alertasCompliance.filter(a => a.severidade === "atencao").length,
-    aviso: alertasCompliance.filter(a => a.severidade === "aviso").length,
-    info: alertasCompliance.filter(a => a.severidade === "info").length,
-  }), []);
+    total: alertas.length,
+    critico: alertas.filter(a => a.severidade === "critico").length,
+    atencao: alertas.filter(a => a.severidade === "atencao").length,
+    aviso: alertas.filter(a => a.severidade === "aviso").length,
+    info: alertas.filter(a => a.severidade === "info").length,
+  }), [alertas]);
 
   const eventosCount = useMemo(() => ({
-    rascunho: eventosFiscais.filter(e => e.status === "rascunho").length,
-    transmitido: eventosFiscais.filter(e => e.status === "transmitido").length,
-    aceito: eventosFiscais.filter(e => e.status === "aceito").length,
-    rejeitado: eventosFiscais.filter(e => e.status === "rejeitado").length,
-  }), []);
+    rascunho: eventos.filter(e => e.status === "rascunho").length,
+    transmitido: eventos.filter(e => e.status === "transmitido").length,
+    aceito: eventos.filter(e => e.status === "aceito").length,
+    rejeitado: eventos.filter(e => e.status === "rejeitado").length,
+  }), [eventos]);
 
   return (
     <DashboardLayout>
       <div className="space-y-6 fade-in">
         <div>
           <h1 className="text-2xl font-bold text-slate-800">Compliance</h1>
-          <p className="text-sm text-slate-500">Alertas, eventos fiscais e obrigações acessórias</p>
+          <p className="text-sm text-slate-500">Alertas e eventos reais da esteira de apuração</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <button onClick={carregar} disabled={carregando} className="px-4 py-2 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800 disabled:opacity-50">
+            {carregando ? "Carregando..." : "Atualizar"}
+          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -109,7 +141,7 @@ export default function CompliancePage() {
                         <div className="flex items-center justify-between mt-2">
                           <p className="text-xs text-slate-400">{formatDate(alerta.data)}</p>
                           {!alerta.lido && (
-                            <button className="text-xs text-green-700 hover:text-green-800 font-medium">Marcar como lido</button>
+                            <button onClick={() => marcarLido(alerta.id)} className="text-xs text-green-700 hover:text-green-800 font-medium">Marcar como lido</button>
                           )}
                         </div>
                         <div className="mt-2 p-2 bg-slate-50 rounded-lg">
@@ -164,7 +196,7 @@ export default function CompliancePage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {eventosFiscais.map(evento => (
+                    {eventos.map(evento => (
                       <tr key={evento.id} className="hover:bg-slate-50">
                         <td className="px-3 py-2 font-medium text-slate-700">{evento.tipo}</td>
                         <td className="px-3 py-2 text-slate-600 truncate max-w-[200px]">{evento.descricao}</td>

@@ -1,7 +1,10 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { oportunidades } from "@/lib/mock-data";
+import { fetchOportunidades } from "@/lib/api";
+import { toast } from "sonner";
+import { AvisoBackendIndisponivel } from "@/components/ui/aviso-backend";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
@@ -33,16 +36,32 @@ export default function OportunidadesPage() {
   const [tipoFilter, setTipoFilter] = useState("all");
   const [prioridadeFilter, setPrioridadeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [lista, setLista] = useState(oportunidades);
+  const [offline, setOffline] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+
+  const carregar = () => {
+    setCarregando(true);
+    fetchOportunidades()
+      .then((data) => { setLista(data); setOffline(false); })
+      .catch(() => {
+        setOffline(true);
+        toast.warning("Backend indisponível — exibindo dados de demonstração");
+      })
+      .finally(() => setCarregando(false));
+  };
+
+  useEffect(carregar, []);
 
   const filtered = useMemo(() => {
-    return oportunidades.filter((o) => {
+    return lista.filter((o) => {
       const matchSearch = search === "" || o.titulo.toLowerCase().includes(search.toLowerCase()) || o.razaoSocial.toLowerCase().includes(search.toLowerCase());
       const matchTipo = tipoFilter === "all" || o.tipo === tipoFilter;
       const matchPrioridade = prioridadeFilter === "all" || o.prioridade === prioridadeFilter;
       const matchStatus = statusFilter === "all" || o.status === statusFilter;
       return matchSearch && matchTipo && matchPrioridade && matchStatus;
     });
-  }, [search, tipoFilter, prioridadeFilter, statusFilter]);
+  }, [lista, search, tipoFilter, prioridadeFilter, statusFilter]);
 
   const totalValue = filtered.reduce((sum, o) => sum + o.valorEstimado, 0);
 
@@ -51,7 +70,15 @@ export default function OportunidadesPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Oportunidades</h1>
-          <p className="text-sm text-muted-foreground">Créditos, recuperação e economia identificados</p>
+          <p className="text-sm text-muted-foreground">Saldos credores e divergências identificados nos períodos apurados</p>
+        </div>
+
+        <AvisoBackendIndisponivel visivel={offline} />
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={carregar} disabled={carregando}>
+            {carregando ? "Carregando..." : "Atualizar"}
+          </Button>
         </div>
 
         {/* Summary */}
